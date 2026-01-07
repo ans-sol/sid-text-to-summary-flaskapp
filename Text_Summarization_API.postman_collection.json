@@ -1,0 +1,384 @@
+{
+	"info": {
+		"_postman_id": "text-summarization-api",
+		"name": "Text Summarization & Sentiment Analysis API",
+		"description": "Flask API for text summarization and sentiment analysis using Transformers pipelines",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the API is running and healthy"
+			},
+			"response": []
+		},
+		{
+			"name": "Sentiment Analysis",
+			"item": [
+				{
+					"name": "Positive Sentiment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"I absolutely love this product! It's amazing and works perfectly. Highly recommended!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sentiment",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sentiment"
+							]
+						},
+						"description": "Analyze sentiment of positive text"
+					},
+					"response": []
+				},
+				{
+					"name": "Negative Sentiment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"This is terrible. I hate it. Worst experience ever. Completely disappointed.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sentiment",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sentiment"
+							]
+						},
+						"description": "Analyze sentiment of negative text"
+					},
+					"response": []
+				},
+				{
+					"name": "Neutral Sentiment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"The weather today is cloudy with a temperature of 20 degrees Celsius.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sentiment",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sentiment"
+							]
+						},
+						"description": "Analyze sentiment of neutral text"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for sentiment analysis"
+		},
+		{
+			"name": "Text Summarization",
+			"item": [
+				{
+					"name": "Basic Summarization",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Artificial intelligence (AI) is intelligence demonstrated by machines, in contrast to the natural intelligence displayed by humans and animals. Leading AI textbooks define the field as the study of intelligent agents: any device that perceives its environment and takes actions that maximize its chance of achieving its goals. Colloquially, the term artificial intelligence is often used to describe machines that mimic cognitive functions that humans associate with the human mind, such as learning and problem solving. The scope of AI is disputed: as machines become increasingly capable, tasks considered to require intelligence are often removed from the definition of AI, a phenomenon known as the AI effect. A quip in Tesler's Theorem says AI is whatever hasn't been done yet. For instance, optical character recognition is frequently excluded from things considered to be AI, having become a routine technology. Modern machine learning statistical techniques are effective at helping computers identify, recognize, and predict patterns from data, and recent advances in deep learning have enabled AI systems to surpass human performance in many domains.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/summarize",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summarize"
+							]
+						},
+						"description": "Summarize text with default parameters (max_length: 130, min_length: 30)"
+					},
+					"response": []
+				},
+				{
+					"name": "Custom Length Summarization",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"The history of artificial intelligence began in antiquity, with myths, stories and rumors of artificial beings endowed with intelligence or consciousness by master craftsmen. The seeds of modern AI were planted by classical philosophers who attempted to describe the process of human thinking as the mechanical manipulation of symbols. This work culminated in the invention of the programmable digital computer in the 1940s, a machine based on the abstract essence of mathematical reasoning. This device and the ideas behind it inspired a handful of scientists to begin seriously discussing the possibility of building an electronic brain. The field of AI research was founded at a workshop held on the campus of Dartmouth College, during the summer of 1956. Those who attended would become the leaders of AI research for decades. Many of them predicted that a machine as intelligent as a human being would exist in no more than a generation and they were given millions of dollars to make this vision come true. Eventually it became obvious that they had grossly underestimated the difficulty of the project. In 1973, in response to the criticism from James Lighthill and ongoing pressure from congress, the U.S. and British Governments stopped funding undirected research into artificial intelligence. The next few years would later be called an AI winter, a period when obtaining funding for AI projects was difficult. In the early 1980s, AI research was revived by the commercial success of expert systems, a form of AI program that simulated the knowledge and analytical skills of human experts. By 1985, the market for AI had reached over a billion dollars. At the same time, Japan's fifth generation computer project inspired the U.S and British governments to restore funding for academic research. However, beginning with the collapse of the Lisp Machine market in 1987, AI once again fell into disrepute, and a second, longer-lasting hiatus began.\",\n    \"max_length\": 100,\n    \"min_length\": 50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/summarize",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summarize"
+							]
+						},
+						"description": "Summarize text with custom max_length and min_length parameters"
+					},
+					"response": []
+				},
+				{
+					"name": "Short Summary",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Machine learning is a method of data analysis that automates analytical model building. It is a branch of artificial intelligence based on the idea that systems can learn from data, identify patterns and make decisions with minimal human intervention. The iterative aspect of machine learning is important because as models are exposed to new data, they are able to independently adapt. They learn from previous computations to produce reliable, repeatable decisions and results. Although it's not a new science, machine learning has gained fresh momentum. While many machine learning algorithms have been around for a long time, the ability to automatically apply complex mathematical calculations to big data over and over, faster and faster is a recent development.\",\n    \"max_length\": 60,\n    \"min_length\": 20\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/summarize",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summarize"
+							]
+						},
+						"description": "Generate a shorter summary"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for text summarization"
+		},
+		{
+			"name": "Combined Analysis",
+			"item": [
+				{
+					"name": "Analyze with Default Parameters",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"I'm thrilled with this new smartphone! The camera quality is outstanding, the battery lasts all day, and the user interface is incredibly intuitive. The design is sleek and modern, and the performance is lightning fast. I've been recommending it to all my friends. This is definitely the best phone I've ever owned. The customer service was also excellent when I had a question about setup. Overall, I'm extremely satisfied with my purchase and would buy it again in a heartbeat.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/analyze",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"analyze"
+							]
+						},
+						"description": "Perform both sentiment analysis and summarization with default parameters"
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze with Custom Parameters",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"The restaurant experience was disappointing. The food arrived cold, the service was slow, and the prices were too high for what we received. The ambiance was nice, but that couldn't make up for the poor quality of the meal. We waited over an hour for our food, and when it finally arrived, it was barely warm. The staff seemed uninterested and didn't check on us throughout the meal. I wouldn't recommend this place to anyone looking for a good dining experience. The only positive aspect was the decor, but that's not enough to justify the high prices and poor service.\",\n    \"max_length\": 80,\n    \"min_length\": 40\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/analyze",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"analyze"
+							]
+						},
+						"description": "Perform both sentiment analysis and summarization with custom max_length and min_length"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for combined sentiment analysis and summarization"
+		},
+		{
+			"name": "Error Cases",
+			"item": [
+				{
+					"name": "Missing Text Field",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"This request is missing the text field\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sentiment",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sentiment"
+							]
+						},
+						"description": "Test error handling for missing text field"
+					},
+					"response": []
+				},
+				{
+					"name": "Empty Text",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"   \"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sentiment",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sentiment"
+							]
+						},
+						"description": "Test error handling for empty text"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid max_length",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"This is a sample text for testing.\",\n    \"max_length\": -10,\n    \"min_length\": 30\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/summarize",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summarize"
+							]
+						},
+						"description": "Test error handling for invalid max_length parameter"
+					},
+					"response": []
+				},
+				{
+					"name": "min_length >= max_length",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"This is a sample text for testing.\",\n    \"max_length\": 50,\n    \"min_length\": 60\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/summarize",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summarize"
+							]
+						},
+						"description": "Test error handling when min_length is greater than or equal to max_length"
+					},
+					"response": []
+				}
+			],
+			"description": "Test cases for error handling"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	]
+}
+
